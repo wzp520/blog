@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 5);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.intro {
+				margin-bottom: 2.5em;
+			}
+			.recent {
+				list-style: none;
+				padding: 0;
+			}
+			.recent li {
+				display: flex;
+				justify-content: space-between;
+				gap: 1em;
+				padding: 0.75em 0;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.recent time {
+				color: rgb(var(--gray));
+				white-space: nowrap;
+				font-size: 0.9em;
+			}
+			@media (max-width: 720px) {
+				.recent li {
+					flex-direction: column;
+					gap: 0.2em;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="intro">
+				<h1>{SITE_TITLE}</h1>
+				<p>{SITE_DESCRIPTION}</p>
+			</section>
+			<h2>最新文章</h2>
+			<ul class="recent">
+				{
+					posts.map((post) => (
+						<li>
+							<a href={`/blog/${post.id}/`}>{post.data.title}</a>
+							<FormattedDate date={post.data.pubDate} />
+						</li>
+					))
+				}
+			</ul>
+			<p><a href="/blog">全部文章 →</a></p>
+		</main>
+		<Footer />
+	</body>
+</html>
