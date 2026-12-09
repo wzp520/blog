@@ -8,8 +8,8 @@ export const SITE_AUTHOR = 'xuanhua';
 // 到 https://giscus.app 填入仓库名后,把页面生成的 4 个值抄到这里。
 // repo 留空时文章页不显示评论区。
 export const GISCUS = {
-	repo: '', // 例:'your-github-name/blog'
-	repoId: '',
+	repo: 'wzp520/blog',
+	repoId: 'MDEwOlJlcG9zaXRvcnkyNDY4Nzg0NTE=',
 	category: 'Announcements',
-	categoryId: '',
+	categoryId: 'DIC_kwDODrcQ884DNDxl',
 };
